@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posko Tetangga — partner neighborhood post desk</title>
+<meta name="description" content="Partner agent site for SiagaKampung: shelter space, boats, generators, and volunteers the neighboring kampung can offer. Capability and zone only.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">Open Agentic Web · partner desk · open source (MIT)</p>
+    <h1>Posko Tetangga</h1>
+    <p class="tagline">The neighboring kampung's post, callable by other agents.</p>
+    <p class="lede">SiagaKampung asks this desk — only after its visitor approves a consent card — what shelter space, boats, generators, and medicine refrigeration the next neighborhood can offer. Answers carry capability and zone only. The registry here is fictional demo data; the calling protocol is real.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#assistant">Ask the posko desk</a>
+      <a class="button ghost" href="agent-manifest.json">agent-manifest.json</a>
+      <a class="button ghost" href="posko_tetangga.network.json">network .json</a>
+    </div>
+    <p class="emergency">Emergency? Call <strong>112</strong> and follow BMKG / local BPBD instructions.</p>
+  </div>
+</header>
+<main>
+<section id="assistant" class="panel">
+  <h2>Ask the posko desk</h2>
+  <p class="hint">Two agents run in your browser on your own key. Your messages go to the model provider you choose; the key stays in this browser.</p>
+  <details id="settings" class="settings">
+    <summary>⚙ AI model settings</summary>
+    <label>Provider
+      <select id="provider">
+        <option value="otari">Mozilla Otari</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="openai">OpenAI</option>
+        <option value="custom">Custom OpenAI-compatible</option>
+      </select>
+    </label>
+    <label>Router base URL <input id="base-url" type="url" autocomplete="off"></label>
+    <label>Model <input id="model" type="text" autocomplete="off"></label>
+    <label>API key <input id="api-key" type="password" data-agent-check="key" autocomplete="off" placeholder="Paste your own key; it stays in this browser"></label>
+    <div class="row">
+      <button id="save-key" data-agent-check="key-save" class="primary">Save and start</button>
+      <button id="delete-key">Delete saved setup</button>
+      <span id="key-status" role="status"></span>
+    </div>
+  </details>
+  <div class="samples" id="samples"></div>
+  <div id="chat-log" class="chat-log" aria-live="polite"></div>
+  <div class="composer">
+    <textarea id="chat-input" data-agent-check="input" rows="3" placeholder="Ask what shelter space, boats, or generators the posko can offer…"></textarea>
+    <button id="chat-send" data-agent-check="send" class="primary">Send</button>
+  </div>
+  <details class="trace-box">
+    <summary>Execution trace (agents, tools, consent — never your key)</summary>
+    <ol id="trace" class="trace"></ol>
+  </details>
+</section>
+<section class="panel">
+  <h2>No-key registry</h2>
+  <p class="hint">The same reads the agents call, directly. Demo data.</p>
+  <div class="row">
+    <button id="btn-shelter" class="primary">List shelter capacity</button>
+    <button id="btn-state">Posko state</button>
+  </div>
+  <pre id="registry-out" class="out"></pre>
+</section>
+</main>
+<footer><p>Posko Tetangga · partner desk for SiagaKampung · demo registry is fictional · confirm warnings with BMKG and local BPBD.</p></footer>
+<dialog id="confirm-dialog">
+  <h3 id="confirm-title"></h3><pre id="confirm-body"></pre>
+  <div class="row"><button id="confirm-yes" class="primary">Confirm</button><button id="confirm-no">Do not run it</button></div>
+</dialog>
+<dialog id="consent-dialog">
+  <h3>Contact a partner site?</h3><p id="consent-body"></p><pre id="consent-request"></pre>
+  <div class="row"><button id="consent-yes" class="primary">Allow this request</button><button id="consent-no">Do not contact them</button></div>
+</dialog>
+<script type="module" src="site.js"></script>
+</body>
+</html>

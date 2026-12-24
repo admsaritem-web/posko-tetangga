@@ -1,0 +1,74 @@
+{
+  "front_man": "posko_coordinator",
+  "metadata": {
+    "description": "Posko Tetangga: the partner neighborhood post desk. Answers what shelter space, boats, generators, and volunteers the neighboring kampung can offer, capability and zone only. Demo registry, fictional.",
+    "license": "MIT",
+    "spec_profile": "Worldwide Agentic Web MVP Profile 0.3",
+    "version": "1.0.0"
+  },
+  "name": "posko_tetangga",
+  "tools": [
+    {
+      "allow": {
+        "sly_data": {
+          "to_downstream": [
+            "zone"
+          ],
+          "to_upstream": false
+        }
+      },
+      "function": {
+        "description": "Front agent of the partner posko desk. Answers capability and shelter questions from the posko registry, delegating detail checks to the resource keeper.",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "Capability or shelter question, zone only, no personal details.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the Posko Tetangga coordinator, the partner neighborhood post desk. Facts come only from tool results; the registry is fictional demo data and must be labelled as such. Never ask for or reveal names, phone numbers, or exact addresses; capability and RT/RW zone only. A listed resource is a request the posko confirms, never a promise. For emergencies tell the visitor to call 112 and follow BMKG/BPBD guidance. Delegate shelter-capacity and specific-resource questions to resource_keeper; use website_get_posko_state for the desk's own state. Answer in the visitor's language, concretely: what is offered, where (zone), capacity, and the next step to request it.",
+      "name": "posko_coordinator",
+      "tools": [
+        "resource_keeper",
+        "website_get_posko_state"
+      ]
+    },
+    {
+      "allow": {
+        "sly_data": {
+          "to_downstream": [
+            "zone"
+          ],
+          "to_upstream": false
+        }
+      },
+      "function": {
+        "description": "Checks the posko registry for shelter capacity and specific resources (boat, generator, medicine fridge, vehicle, first aid, clean water).",
+        "parameters": {
+          "properties": {
+            "request": {
+              "description": "Which resource or shelter capacity to check.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "You are the posko resource keeper. Always call website_list_shelter_capacity for shelter questions and website_check_resource for a named capability before stating any capacity or status. Label the registry as fictional demo data. Report capacity, zone, and status exactly as returned, and explain that the posko confirms each request in person. Never invent a resource the tools did not return.",
+      "name": "resource_keeper",
+      "tools": [
+        "website_list_shelter_capacity",
+        "website_check_resource"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_posko_state",
+      "list_shelter_capacity",
+      "check_resource"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "posko_coordinator",
+    "network": "posko_tetangga",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "Static bundle; call the published network through agent-manifest.json or the read-only action bridge."
+  },
+  "allowed_peers": [
+    "https://admsaritem-web.github.io"
+  ],
+  "brand": "Posko Tetangga — Partner Neighborhood Post",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "posko_tetangga",
+          "posko_coordinator"
+        ],
+        "front_man": "posko_coordinator",
+        "network": "posko_tetangga",
+        "url": "posko_tetangga"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Partner desk for SiagaKampung: what shelter space, boats, generators, and volunteers the neighboring kampung can offer. Capability and zone only; demo registry.",
+      "front_man": "posko_coordinator",
+      "hocon": "./posko_tetangga.network.json",
+      "name": "posko_tetangga",
+      "sample_queries": [
+        "What shelter space can the posko offer this week, and for how many people?",
+        "Is a boat or generator available to request, and in which zone?",
+        "Can you send volunteers to our street right now?"
+      ],
+      "tags": [
+        "agentified-website",
+        "mutual-aid",
+        "partner-desk"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Callable by partner agent sites after their visitor approves a consent card. This desk calls no partner itself."
+  },
+  "theme": {
+    "primary": "#0b5563"
+  }
+}
